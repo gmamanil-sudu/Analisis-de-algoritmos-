@@ -1,0 +1,40 @@
+import java.util.Scanner;
+
+public class Burbuja {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n;
+
+        // Pido el tamañao del arreglo
+        System.out.print("Ingrese la cantidad de numeros: ");
+        n = sc.nextInt();
+
+        int[] numeros = new int[n];
+
+        // Leeo los números
+        System.out.println("Ingrese los numeros:");
+        for (int i = 0; i < n; i++) {
+            numeros[i] = sc.nextInt();
+        }
+
+        // Metodo burbuja
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - 1 - i; j++) {
+                if (numeros[j] > numeros[j + 1]) {
+                    int temp = numeros[j];
+                    numeros[j] = numeros[j + 1];
+                    numeros[j + 1] = temp;
+                }
+            }
+        }
+
+        // muestro el arreglo 
+        System.out.println("Numeros ordenados:");
+        for (int i = 0; i < n; i++) {
+            System.out.print(numeros[i] + " ");
+        }
+
+        sc.close();
+    }
+}

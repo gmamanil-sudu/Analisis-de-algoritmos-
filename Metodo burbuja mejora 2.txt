@@ -1,0 +1,44 @@
+import java.util.Scanner;
+public class Burbujamejora2 {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        int n;
+
+        // pido cantidad de numeros
+        System.out.print("Ingresa la cantidad: ");
+        n = sc.nextInt();
+
+        int[] numeros = new int[n];
+
+        // guardo los numeros
+        System.out.println("Ingresa los numeros:");
+        for (int i = 0; i < n; i++) {
+            numeros[i] = sc.nextInt();
+        }
+
+        // burbuja con mejora 2
+        for (int i = 0; i < n - 1; i++) {
+
+            //cambio
+            for (int j = 0; j < n - i - 1; j++) {
+
+                // comparo vecinos
+                if (numeros[j] > numeros[j + 1]) {
+
+                    // intercambio
+                    int temp = numeros[j];
+                    numeros[j] = numeros[j + 1];
+                    numeros[j + 1] = temp;
+                }
+            }
+        }
+        // imprimo resultado
+        System.out.println("Ordenado:");
+        for (int i = 0; i < n; i++) {
+            System.out.print(numeros[i] + " ");
+        }
+
+        sc.close();
+    }
+}
